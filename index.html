@@ -575,38 +575,7 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    const STUDENTS = [
-      { name: "Abdulaziz Karimov",  addr: "Farg‘ona sh., Marg‘ilon ko‘chasi 14", score: 100, hulq: "Zo'r",     baho: "Zo'r" },
-      { name: "Jasur Toshmatov",    addr: "Farg‘ona sh., Mustaqillik 8",        score: 98,  hulq: "Zo'r",     baho: "Zo'r" },
-      { name: "Malika Usmonova",    addr: "Farg‘ona sh., Al-Farg‘oniy 45",      score: 96,  hulq: "Zo'r",     baho: "Zo'r" },
-      { name: "Dilnoza Rahimova",   addr: "Farg‘ona sh., Navoiy ko‘chasi 22",   score: 94,  hulq: "Zo'r",     baho: "Zo'r" },
-      { name: "Nilufar Sodiqova",   addr: "Farg‘ona sh., Boburshoh 19",         score: 92,  hulq: "Zo'r",     baho: "Zo'r" },
-      { name: "Sardor Karimov",     addr: "Farg‘ona sh., Sayilgoh 11",          score: 90,  hulq: "Zo'r",     baho: "Zo'r" },
-      { name: "Otabek Mirzayev",    addr: "Farg‘ona sh., Istiqlol 27",          score: 88,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Zilola Yusupova",    addr: "Farg‘ona sh., Temur ko‘chasi 3",     score: 86,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Bekzod Ergashev",    addr: "Farg‘ona sh., Mustaqillik 21",       score: 84,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Kamola Abdullayeva", addr: "Farg‘ona sh., Navoiy 40",            score: 82,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Rustam Qodirov",     addr: "Farg‘ona sh., Sayilgoh 5",           score: 80,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Madina Ismoilova",   addr: "Farg‘ona sh., Marg‘ilon 33",         score: 78,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Doniyor Saidov",     addr: "Farg‘ona sh., Boburshoh 7",          score: 77,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Shahzoda Tursunova", addr: "Farg‘ona sh., Al-Farg‘oniy 12",      score: 76,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Ulug‘bek Nazarov",   addr: "Farg‘ona sh., Istiqlol 18",          score: 75,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Feruza Xolmatova",   addr: "Farg‘ona sh., Temur 9",              score: 74,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Islom Rahmonov",     addr: "Farg‘ona sh., Mustaqillik 6",        score: 73,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Nodira Ergasheva",   addr: "Farg‘ona sh., Navoiy 28",            score: 72,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Sherzod Umarov",     addr: "Farg‘ona sh., Sayilgoh 16",          score: 71,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Mohira Sobirova",    addr: "Farg‘ona sh., Marg‘ilon 21",         score: 70,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Akmal Toshpulatov",  addr: "Farg‘ona sh., Boburshoh 24",         score: 70,  hulq: "Yaxshi",   baho: "Yaxshi" },
-      { name: "Gulnora Saidova",    addr: "Farg‘ona sh., Al-Farg‘oniy 30",      score: 68,  hulq: "O‘rtacha", baho: "O‘rtacha" },
-      { name: "Anvar Mirzayev",     addr: "Farg‘ona sh., Istiqlol 11",          score: 66,  hulq: "O‘rtacha", baho: "O‘rtacha" },
-      { name: "Dildora Qosimova",   addr: "Farg‘ona sh., Temur 15",             score: 64,  hulq: "O‘rtacha", baho: "O‘rtacha" },
-      { name: "Sanjar Alimov",      addr: "Farg‘ona sh., Mustaqillik 19",       score: 62,  hulq: "O‘rtacha", baho: "O‘rtacha" },
-      { name: "Laylo Rasulova",     addr: "Farg‘ona sh., Navoiy 35",            score: 61,  hulq: "O‘rtacha", baho: "O‘rtacha" },
-      { name: "Jahongir Ergashev",  addr: "Farg‘ona sh., Sayilgoh 9",           score: 60,  hulq: "O‘rtacha", baho: "O‘rtacha" },
-      { name: "Azizbek Qodirov",    addr: "Farg‘ona sh., Sayilgoh 11",          score: 58,  hulq: "O‘rtacha", baho: "Past" },
-      { name: "Sevara Nazarova",    addr: "Farg‘ona sh., Marg‘ilon 17",         score: 56,  hulq: "O‘rtacha", baho: "Past" },
-      { name: "Temur Aliyev",       addr: "Farg‘ona sh., Boburshoh 22",         score: 54,  hulq: "O‘rtacha", baho: "Past" }
-    ];
+    const STUDENTS = [];
 
     function hulqClass(h) {
       if (h === "Zo'r" || h === "Zo‘r") return "green";
@@ -1009,9 +978,7 @@
       });
     });
 
-    setTimeout(() => showToast("👑 #1 Abdulaziz Karimov — Hulqi: Zo‘r, Bahosi: Zo‘r (100/100)", 'success'), 1200);
-    setTimeout(() => showToast("8-B sinf: 21 nafar a’lochi (70%)", 'info'), 4200);
-    setTimeout(() => showToast("8-B sinf: Temur Aliyev 54 ball — ogohlantirish", 'warn'), 7600);
+    /* Real analytics only — no demo toasts */
 
     /* ===== OPTIONAL REAL ANALYTICS LOADER (from analytics.json) ===== */
     async function loadRealAnalytics() {

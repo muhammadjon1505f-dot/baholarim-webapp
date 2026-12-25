@@ -1012,6 +1012,49 @@
     setTimeout(() => showToast("👑 #1 Abdulaziz Karimov — Hulqi: Zo‘r, Bahosi: Zo‘r (100/100)", 'success'), 1200);
     setTimeout(() => showToast("8-B sinf: 21 nafar a’lochi (70%)", 'info'), 4200);
     setTimeout(() => showToast("8-B sinf: Temur Aliyev 54 ball — ogohlantirish", 'warn'), 7600);
+
+    /* ===== OPTIONAL REAL ANALYTICS LOADER (from analytics.json) ===== */
+    async function loadRealAnalytics() {
+      try {
+        const res = await fetch('./analytics.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const groups = data && data.accounts ? Object.values(data.accounts) : [];
+        const all = groups.flat().filter(Boolean);
+        if (!all.length) return;
+
+        const okItems = all.filter(a => a.status === 'ok');
+        const classSet = new Set(okItems.map(a => a.class_name).filter(Boolean));
+        if (classSet.size > 0) {
+          const clsText = Array.from(classSet).join(', ');
+          document.title = `${clsText} • eMaktab Pro`;
+          const loc = document.querySelector('.hero-loc');
+          if (loc) loc.textContent = `📍 Ulangan sinflar: ${clsText}`;
+        }
+
+        // Replace STUDENTS preview with real synced accounts when available
+        STUDENTS.length = 0;
+        all
+          .sort((a, b) => (b.behavior_score || 0) - (a.behavior_score || 0))
+          .forEach(a => {
+            const sc = Number(a.behavior_score || 0);
+            STUDENTS.push({
+              name: a.full_name || a.login,
+              addr: a.class_name ? `${a.class_name} sinf` : `Status: ${a.status}`,
+              score: sc,
+              hulq: sc >= 90 ? "Zo'r" : sc >= 70 ? "Yaxshi" : "O‘rtacha",
+              baho: sc >= 90 ? "Zo'r" : sc >= 70 ? "Yaxshi" : sc >= 60 ? "O‘rtacha" : "Past"
+            });
+          });
+
+        DATA.maktab.cards[3].value = `${okItems.length}/${all.length}`;
+        DATA.maktab.cards[3].desc = `Real sync: ${okItems.length} faol / ${all.length} jami`;
+        const activeTab = document.querySelector('.tab-btn.active');
+        if (activeTab) renderTab(activeTab.dataset.tab);
+        showToast(`✅ Real ma'lumotlar yuklandi: ${okItems.length}/${all.length} faol`, 'success');
+      } catch (_) {}
+    }
+    loadRealAnalytics();
   </script>
 </body>
 </html>

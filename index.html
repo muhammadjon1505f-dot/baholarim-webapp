@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>16-Maktab • 8-B sinf • eMaktab Pro</title>
+  <title>eMaktab Pro Analytics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -495,10 +495,10 @@
     <div class="hud">
       <div class="hud-left">
         <span class="hud-badge"><span class="live-dot"></span> LIVE SYNC</span>
-        <span>16-Maktab • Farg‘ona shahar • 8-B sinf</span>
+        <span>eMaktab Pro • Real Sync</span>
       </div>
       <div class="hud-right">
-        <span class="hud-id">ID: #016 • 8-B</span>
+        <span class="hud-id">LIVE ANALYTICS</span>
         <span class="hud-clock" id="hudClock">--:--:--</span>
       </div>
     </div>
@@ -507,13 +507,13 @@
       <div class="hero-inner">
         <div>
           <div class="hero-eyebrow">📊 eMaktab Pro Analytics</div>
-          <h1 class="hero-title">🏫 16-Maktab <span class="hero-badge">70 / 100</span></h1>
-          <div class="hero-loc">📍 Farg‘ona shahar • 8-B sinf</div>
+          <h1 class="hero-title">🏫 eMaktab Pro <span class="hero-badge" id="heroBadge">—</span></h1>
+          <div class="hero-loc">📍 Real ma'lumotlar yuklanmoqda...</div>
           <div class="hero-sub">
-            <span class="hero-chip">🎯 100 dan 70 ball</span>
-            <span class="hero-chip">👑 70% A’lochi (21/30)</span>
-            <span class="hero-chip">⚡ 5 min avto-sync</span>
-            <span class="hero-chip">🧠 88% xulq</span>
+            <span class="hero-chip">🎯 Real ball</span>
+            <span class="hero-chip">👑 Faol loginlar</span>
+            <span class="hero-chip">⚡ — avto-sync</span>
+            <span class="hero-chip">🧠 Xulq-atvor</span>
           </div>
         </div>
 
@@ -541,7 +541,7 @@
     <nav class="dock" role="tablist" aria-label="Bo‘limlar">
       <div class="dock-pill" id="dockPill"></div>
       <button class="tab-btn active" data-tab="maktab">🏫 Maktab</button>
-      <button class="tab-btn" data-tab="sinf">👥 8-B sinf</button>
+      <button class="tab-btn" data-tab="sinf">👥 Sinflar / Loginlar</button>
       <button class="tab-btn" data-tab="uyga">📚 Uyga vazifa</button>
     </nav>
 
@@ -654,7 +654,7 @@
           <div class="profile-avatar">${initials}</div>
           <div>
             <div class="profile-name">${idx + 1}. ${s.name}</div>
-            <div class="profile-sub">8-B sinf • 16-Maktab • Farg‘ona shahar</div>
+            <div class="profile-sub">${s.addr || 'eMaktab Pro'}</div>
           </div>
         </div>
 
@@ -946,7 +946,7 @@
       }
       if (c.topStudentsCard) {
         inner += `<div class="roster-list">${STUDENTS.slice(0, 5).map((s, i) => renderRosterItem(s, i)).join('')}</div>
-          <div style="margin-top:10px; text-align:center; font-size:11px; color:var(--text-mute); font-family:var(--font-mono);">To‘liq ro‘yxat (30 o‘quvchi) → «8-B sinf» tabida</div>`;
+          <div style="margin-top:10px; text-align:center; font-size:11px; color:var(--text-mute); font-family:var(--font-mono);">To‘liq ro‘yxat (${STUDENTS.length} ta) → «Sinflar / Loginlar» tabida</div>`;
       }
       if (c.rosterCard) {
         inner += `

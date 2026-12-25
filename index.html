@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16-Maktab • 8-B sinf • eMaktab Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+    :root {
+      --bg: #FAF9F5;
+      --card: #FFFFFF;
+      --stroke: rgba(31, 30, 29, 0.08);
+      --stroke-bright: rgba(31, 30, 29, 0.15);
+      --text: #1F1E1D;
+      --text-dim: #6B6862;
+      --text-mute: #9B9790;
+      --coral: #D97757;
+      --coral-light: #E8A87C;
+      --coral-deep: #C15F3F;
+      --blue: #4A6FA5;
+      --cyan: #3E8E9E;
+      --violet: #8B6BB8;
+      --green: #2E8B6F;
+      --amber: #B8860B;
+      --red: #C43D3D;
+      --radius: 20px;
+      --shadow-sm: 0 1px 2px rgba(31, 30, 29, 0.04), 0 4px 12px rgba(31, 30, 29, 0.04);
+      --shadow-md: 0 2px 4px rgba(31, 30, 29, 0.05), 0 10px 28px rgba(31, 30, 29, 0.06);
+      --shadow-hover: 0 6px 14px rgba(31, 30, 29, 0.07), 0 18px 44px rgba(31, 30, 29, 0.09);
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(140, 115, 85, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 115, 85, 0.075) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: center top;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      padding: 18px 12px 60px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bg-layer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background: radial-gradient(900px 500px at 50% -8%, rgba(217, 119, 87, 0.09), transparent 65%);
+    }
+
+    .shell { position: relative; z-index: 1; width: 100%; max-width: 1080px; display: flex; flex-direction: column; gap: 15px; }
+
+    .hud {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--stroke); border-radius: 999px; font-size: 12px;
+      position: sticky; top: 10px; z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+    .hud-left { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
+    .hud-badge {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(217, 119, 87, 0.1); color: var(--coral-deep);
+      border: 1px solid rgba(217, 119, 87, 0.28);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .live-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 8px rgba(46, 139, 111, 0.7);
+      animation: pulseDot 1.8s ease-in-out infinite; display: inline-block; flex-shrink: 0;
+    }
+    @keyframes pulseDot { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:.5} }
+    .hud-right { display: flex; align-items: center; gap: 14px; color: var(--text-dim); font-family: var(--font-mono); font-size: 11px; }
+    .hud-clock { color: var(--coral-deep); font-weight: 700; }
+
+    .hero {
+      position: relative; border-radius: 24px; padding: 1.5px;
+      background: conic-gradient(from var(--angle),
+        rgba(217, 119, 87, 0.65),
+        rgba(232, 168, 124, 0.55),
+        rgba(184, 134, 11, 0.45),
+        rgba(232, 168, 124, 0.55),
+        rgba(217, 119, 87, 0.65));
+      animation: spinBorder 7s linear infinite;
+    }
+    @keyframes spinBorder { to { --angle: 360deg; } }
+    .hero-inner {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FDFCF9 100%);
+      border-radius: 22.5px; padding: 22px;
+      display: grid; grid-template-columns: 1fr auto; gap: 20px;
+      align-items: center; position: relative; overflow: hidden;
+    }
+    .hero-inner::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(600px circle at 85% 20%, rgba(217, 119, 87, 0.09), transparent 55%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--coral-deep); font-weight: 700; margin-bottom: 8px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 5vw, 40px); font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1.05;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      color: var(--text);
+    }
+    .hero-badge {
+      font-size: 15px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(217, 119, 87, 0.12);
+      border: 1px solid rgba(217, 119, 87, 0.3);
+      color: var(--coral-deep); font-family: var(--font-mono); font-weight: 700;
+    }
+    .hero-loc { font-size: 13px; color: var(--text-dim); font-weight: 500; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+    .hero-sub { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(31, 30, 29, 0.04); border: 1px solid var(--stroke);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .gauge-wrap { position: relative; width: 134px; height: 134px; flex-shrink: 0; display: grid; place-items: center; }
+    .gauge-svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+    .gauge-track { stroke: rgba(31, 30, 29, 0.07); stroke-width: 10; fill: none; }
+    .gauge-progress {
+      stroke: url(#gaugeGrad); stroke-width: 10; stroke-linecap: round; fill: none;
+      filter: drop-shadow(0 2px 6px rgba(217, 119, 87, 0.35));
+      transition: stroke-dashoffset 1.1s cubic-bezier(.34,1.56,.64,1);
+    }
+    .gauge-center { position: absolute; text-align: center; }
+    .gauge-val {
+      font-family: var(--font-display); font-size: 34px; font-weight: 700;
+      line-height: 1; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #1F1E1D 20%, var(--coral) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .gauge-den { font-family: var(--font-mono); font-size: 10px; color: var(--text-mute); margin-top: 4px; letter-spacing: .05em; }
+
+    .dock {
+      position: relative; display: flex; gap: 4px; padding: 5px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--stroke); border-radius: 999px;
+      overflow-x: auto; scrollbar-width: none;
+      width: fit-content; align-self: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .dock::-webkit-scrollbar { display: none; }
+    .dock-pill {
+      position: absolute; top: 5px; bottom: 5px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--coral), var(--coral-light));
+      box-shadow: 0 4px 16px rgba(217, 119, 87, 0.35);
+      transition: left .38s cubic-bezier(.34,1.4,.64,1), width .38s cubic-bezier(.34,1.4,.64,1);
+      pointer-events: none;
+    }
+    .tab-btn {
+      position: relative; z-index: 1; border: none; background: transparent;
+      color: var(--text-dim); font-family: var(--font-body); font-size: 13px; font-weight: 600;
+      padding: 10px 18px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px;
+      white-space: nowrap; cursor: pointer; transition: color .2s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: #FFFFFF; font-weight: 700; }
+
+    .bento {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .bento.switching { opacity: 0; transform: translateY(10px); }
+    .card {
+      position: relative; background: var(--card);
+      border: 1px solid var(--stroke); border-radius: var(--radius);
+      padding: 18px; overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1),
+                  border-color .25s ease,
+                  box-shadow .25s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--stroke-bright);
+      box-shadow: var(--shadow-hover);
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(217, 119, 87, 0.06), transparent 55%);
+      opacity: 0; transition: opacity .3s ease; pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card.enter { opacity: 0; transform: translateY(14px); animation: cardEnter .5s cubic-bezier(.34,1.56,.64,1) forwards; }
+    @keyframes cardEnter { to { opacity: 1; transform: translateY(0); } }
+
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+    .card-title {
+      font-family: var(--font-display); font-size: 13px; font-weight: 600;
+      color: var(--text-dim); letter-spacing: .02em;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .card-tag {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(217, 119, 87, 0.1); color: var(--coral-deep);
+      border: 1px solid rgba(217, 119, 87, 0.22);
+    }
+    .kpi-big {
+      font-family: var(--font-display); font-size: 32px; font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1;
+      display: flex; align-items: baseline; gap: 6px;
+      color: var(--text);
+    }
+    .kpi-big small { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text-dim); letter-spacing: 0; }
+    .kpi-desc { margin-top: 8px; font-size: 12px; color: var(--text-dim); font-weight: 500; }
+
+    .bar-track { margin-top: 12px; height: 7px; border-radius: 999px; background: rgba(31, 30, 29, 0.06); overflow: hidden; }
+    .bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--coral), var(--coral-light));
+      box-shadow: 0 0 10px rgba(217, 119, 87, 0.4);
+      transition: width .8s cubic-bezier(.34,1.56,.64,1);
+    }
+    .bar-fill.green { background: linear-gradient(90deg, #1F7A5C, #45B590); box-shadow: 0 0 10px rgba(46, 139, 111, 0.4); }
+    .bar-fill.red { background: linear-gradient(90deg, #A52F2F, #E05A5A); box-shadow: 0 0 10px rgba(196, 61, 61, 0.4); }
+    .bar-fill.amber { background: linear-gradient(90deg, #8B6A00, #D9A520); box-shadow: 0 0 10px rgba(184, 134, 11, 0.4); }
+
+    .row-list { display: flex; flex-direction: column; }
+    .row-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 4px; border-bottom: 1px solid var(--stroke);
+      transition: background .2s ease; border-radius: 10px;
+    }
+    .row-item:last-child { border-bottom: none; }
+    .row-item:hover { background: rgba(31, 30, 29, 0.03); padding-left: 10px; padding-right: 10px; }
+    .row-label { font-size: 13.5px; font-weight: 500; color: var(--text-dim); }
+    .pill {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .pill.green { background: rgba(46, 139, 111, 0.12); color: #1F7A5C; border: 1px solid rgba(46, 139, 111, 0.28); }
+    .pill.red { background: rgba(196, 61, 61, 0.12); color: #A52F2F; border: 1px solid rgba(196, 61, 61, 0.28); }
+    .pill.amber { background: rgba(184, 134, 11, 0.14); color: #8B6A00; border: 1px solid rgba(184, 134, 11, 0.28); }
+    .pill.blue { background: rgba(74, 111, 165, 0.12); color: #3E5882; border: 1px solid rgba(74, 111, 165, 0.28); }
+
+    .class-bars { display: flex; flex-direction: column; gap: 13px; }
+    .class-bar-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+    .class-bar-top .val { font-family: var(--font-mono); color: var(--coral-deep); }
+
+    .search-wrap { position: relative; margin-bottom: 12px; }
+    .search-input {
+      width: 100%; padding: 10px 14px 10px 38px;
+      background: rgba(31, 30, 29, 0.03);
+      border: 1px solid var(--stroke); border-radius: 12px;
+      color: var(--text); font-family: var(--font-body); font-size: 13px;
+      outline: none; transition: border-color .2s ease, background .2s ease;
+    }
+    .search-input::placeholder { color: var(--text-mute); }
+    .search-input:focus { border-color: rgba(217, 119, 87, 0.5); background: rgba(217, 119, 87, 0.04); }
+    .search-icon {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      color: var(--text-mute); font-size: 14px; pointer-events: none;
+    }
+
+    .roster-list { display: flex; flex-direction: column; gap: 8px; }
+    .roster-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 14px;
+      background: rgba(31, 30, 29, 0.025);
+      border: 1px solid rgba(31, 30, 29, 0.06);
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      cursor: pointer;
+    }
+    .roster-item:hover { transform: translateX(3px); background: rgba(217, 119, 87, 0.06); border-color: rgba(217, 119, 87, 0.28); }
+    .roster-item.top1 {
+      background: linear-gradient(90deg, rgba(255, 210, 60, 0.24), rgba(255, 210, 60, 0.04));
+      border-color: rgba(255, 190, 0, 0.5);
+      box-shadow: 0 2px 12px rgba(255, 190, 0, 0.14);
+    }
+    .roster-item.top2 {
+      background: linear-gradient(90deg, rgba(200, 215, 235, 0.24), rgba(200, 215, 235, 0.04));
+      border-color: rgba(160, 180, 210, 0.5);
+    }
+    .roster-item.top3 {
+      background: linear-gradient(90deg, rgba(224, 155, 92, 0.2), rgba(224, 155, 92, 0.04));
+      border-color: rgba(200, 140, 80, 0.45);
+    }
+
+    .roster-rank {
+      width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+      background: rgba(31, 30, 29, 0.07); color: var(--text-dim);
+    }
+    .roster-item.top1 .roster-rank {
+      background: linear-gradient(135deg, #FFD700, #FFB800); color: #1a1300; font-size: 14px;
+      box-shadow: 0 2px 10px rgba(255, 215, 0, 0.45);
+    }
+    .roster-item.top2 .roster-rank { background: linear-gradient(135deg, #D8E2F0, #9FB0C9); color: #0d1320; }
+    .roster-item.top3 .roster-rank { background: linear-gradient(135deg, #E09B5C, #B86B2E); color: #1c0f03; }
+
+    .roster-avatar {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 12px; font-weight: 700;
+      background: linear-gradient(135deg, var(--coral), var(--coral-light));
+      border: 1px solid rgba(217, 119, 87, 0.35); color: #FFFFFF;
+    }
+    .roster-item.top1 .roster-avatar {
+      background: linear-gradient(135deg, #FFD700, #FFB800);
+      border-color: rgba(255, 200, 0, 0.6);
+      color: #1a1300;
+    }
+
+    .roster-meta { flex: 1; min-width: 0; }
+    .roster-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+    .roster-addr { font-size: 11px; color: var(--text-dim); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .roster-pill, .roster-score {
+      font-family: var(--font-mono); font-weight: 700; white-space: nowrap;
+      border-radius: 999px; flex-shrink: 0;
+    }
+    .roster-pill { font-size: 10.5px; padding: 4px 9px; }
+    .roster-score { font-size: 11.5px; padding: 5px 10px; min-width: 72px; text-align: center; }
+
+    .roster-pill.green { background: rgba(46, 139, 111, 0.14); color: #1F7A5C; border: 1px solid rgba(46, 139, 111, 0.28); }
+    .roster-pill.blue { background: rgba(74, 111, 165, 0.14); color: #3E5882; border: 1px solid rgba(74, 111, 165, 0.28); }
+    .roster-pill.amber { background: rgba(184, 134, 11, 0.14); color: #8B6A00; border: 1px solid rgba(184, 134, 11, 0.28); }
+
+    .roster-score.green { background: rgba(46, 139, 111, 0.14); color: #1F7A5C; border: 1px solid rgba(46, 139, 111, 0.3); }
+    .roster-score.cyan { background: rgba(62, 142, 158, 0.14); color: #2E7280; border: 1px solid rgba(62, 142, 158, 0.3); }
+    .roster-score.amber { background: rgba(184, 134, 11, 0.14); color: #8B6A00; border: 1px solid rgba(184, 134, 11, 0.3); }
+    .roster-score.red { background: rgba(196, 61, 61, 0.14); color: #A52F2F; border: 1px solid rgba(196, 61, 61, 0.3); }
+
+    .empty-state { text-align: center; padding: 24px; color: var(--text-mute); font-size: 13px; }
+
+    .telemetry { display: flex; flex-direction: column; gap: 10px; }
+    .tele-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 12px; padding: 8px 10px; border-radius: 12px;
+      background: rgba(31, 30, 29, 0.03); border: 1px solid rgba(31, 30, 29, 0.05);
+      color: var(--text-dim);
+    }
+    .tele-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+    .tele-time { font-family: var(--font-mono); font-size: 10px; color: var(--text-mute); margin-left: auto; white-space: nowrap; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(31, 30, 29, 0.35);
+      backdrop-filter: blur(10px); z-index: 200;
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; transition: opacity .25s ease;
+    }
+    .modal-backdrop.open { display: flex; opacity: 1; }
+    .modal {
+      width: 100%; max-width: 460px;
+      background: #FFFFFF;
+      border: 1px solid var(--stroke-bright);
+      border-radius: 22px; padding: 22px;
+      box-shadow: 0 24px 80px rgba(31, 30, 29, 0.25), 0 8px 24px rgba(31, 30, 29, 0.15);
+      transform: translateY(16px) scale(.97); opacity: 0;
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .modal-backdrop.open .modal { transform: translateY(0) scale(1); opacity: 1; }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-top h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text); }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: rgba(31, 30, 29, 0.05); border: 1px solid var(--stroke);
+      color: var(--text-dim); font-size: 16px; cursor: pointer;
+      display: grid; place-items: center; transition: background .2s ease, color .2s ease;
+    }
+    .modal-close:hover { background: rgba(196, 61, 61, 0.12); color: var(--red); }
+
+    .profile-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .profile-avatar {
+      width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 20px; font-weight: 700;
+      background: linear-gradient(135deg, var(--coral), var(--coral-light));
+      border: 1px solid rgba(217, 119, 87, 0.35); color: #FFFFFF;
+    }
+    .profile-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--text); }
+    .profile-sub { font-size: 12px; color: var(--text-dim); margin-top: 3px; }
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .profile-stat {
+      background: rgba(31, 30, 29, 0.03); border: 1px solid var(--stroke);
+      border-radius: 14px; padding: 10px 12px;
+    }
+    .profile-stat-label { font-size: 10px; color: var(--text-mute); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+    .profile-stat-val { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .profile-stat-val.green { color: var(--green); }
+    .profile-stat-val.cyan { color: var(--cyan); }
+    .profile-stat-val.amber { color: var(--amber); }
+    .profile-stat-val.red { color: var(--red); }
+    .profile-info-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 12px; border-radius: 10px;
+      background: rgba(31, 30, 29, 0.03); font-size: 12.5px;
+      margin-bottom: 8px; color: var(--text);
+    }
+    .profile-info-row .lbl { color: var(--text-mute); min-width: 70px; font-weight: 600; }
+    .profile-subject-list { margin-top: 4px; }
+    .profile-subject {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--stroke);
+      font-size: 13px; color: var(--text);
+    }
+    .profile-subject:last-child { border-bottom: none; }
+    .profile-subject .val { font-family: var(--font-mono); font-weight: 700; color: var(--coral-deep); }
+
+    .toast-container {
+      position: fixed; bottom: 20px; right: 20px; z-index: 300;
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: 340px; pointer-events: none;
+    }
+    .toast {
+      background: #FFFFFF;
+      border: 1px solid var(--stroke-bright);
+      border-left: 3px solid var(--coral);
+      border-radius: 14px; padding: 12px 14px;
+      font-size: 12.5px; color: var(--text);
+      box-shadow: 0 10px 32px rgba(31, 30, 29, 0.16);
+      display: flex; align-items: flex-start; gap: 10px;
+      animation: toastIn .4s cubic-bezier(.34,1.56,.64,1) forwards;
+      pointer-events: auto;
+    }
+    .toast.success { border-left-color: var(--green); }
+    .toast.warn { border-left-color: var(--amber); }
+    .toast.error { border-left-color: var(--red); }
+    .toast.out { animation: toastOut .3s ease forwards; }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes toastOut { to { opacity: 0; transform: translateX(30px); } }
+    .toast-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; background: var(--coral); box-shadow: 0 0 6px rgba(217, 119, 87, 0.7); }
+    .toast.success .toast-dot { background: var(--green); box-shadow: 0 0 6px rgba(46, 139, 111, 0.7); }
+    .toast.warn .toast-dot { background: var(--amber); box-shadow: 0 0 6px rgba(184, 134, 11, 0.7); }
+    .toast.error .toast-dot { background: var(--red); box-shadow: 0 0 6px rgba(196, 61, 61, 0.7); }
+
+    @media (max-width: 900px) {
+      .span-3 { grid-column: span 6; }
+      .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+    }
+    @media (max-width: 560px) {
+      body { padding: 14px 10px 48px; background-size: 28px 28px; }
+      .hero-inner { grid-template-columns: 1fr; padding: 18px; }
+      .gauge-wrap { width: 112px; height: 112px; margin: 0 auto; }
+      .span-3 { grid-column: span 6; }
+      .kpi-big { font-size: 25px; }
+      .hud-right .hud-id { display: none; }
+      .dock { width: 100%; justify-content: center; }
+      .tab-btn { padding: 9px 13px; font-size: 12px; }
+      .toast-container { left: 12px; right: 12px; max-width: none; }
+      .roster-addr { display: none; }
+      .roster-pill { font-size: 9.5px; padding: 3px 7px; }
+      .roster-score { font-size: 10.5px; padding: 4px 8px; min-width: 62px; }
+      .roster-name { font-size: 12.5px; }
+      .profile-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <div class="shell">
+    <div class="hud">
+      <div class="hud-left">
+        <span class="hud-badge"><span class="live-dot"></span> LIVE SYNC</span>
+        <span>16-Maktab • Farg‘ona shahar • 8-B sinf</span>
+      </div>
+      <div class="hud-right">
+        <span class="hud-id">ID: #016 • 8-B</span>
+        <span class="hud-clock" id="hudClock">--:--:--</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">📊 eMaktab Pro Analytics</div>
+          <h1 class="hero-title">🏫 16-Maktab <span class="hero-badge">70 / 100</span></h1>
+          <div class="hero-loc">📍 Farg‘ona shahar • 8-B sinf</div>
+          <div class="hero-sub">
+            <span class="hero-chip">🎯 100 dan 70 ball</span>
+            <span class="hero-chip">👑 70% A’lochi (21/30)</span>
+            <span class="hero-chip">⚡ 5 min avto-sync</span>
+            <span class="hero-chip">🧠 88% xulq</span>
+          </div>
+        </div>
+
+        <div class="gauge-wrap" aria-label="Umumiy ball 70 foiz">
+          <svg class="gauge-svg" viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D97757"/>
+                <stop offset="50%" stop-color="#E8A87C"/>
+                <stop offset="100%" stop-color="#C15F3F"/>
+              </linearGradient>
+            </defs>
+            <circle class="gauge-track" cx="60" cy="60" r="50"/>
+            <circle class="gauge-progress" id="gaugeProgress" cx="60" cy="60" r="50"
+              stroke-dasharray="314.159" stroke-dashoffset="94.25"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-val" id="gaugeVal">70</div>
+            <div class="gauge-den">/ 100 BALL</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="dock" role="tablist" aria-label="Bo‘limlar">
+      <div class="dock-pill" id="dockPill"></div>
+      <button class="tab-btn active" data-tab="maktab">🏫 Maktab</button>
+      <button class="tab-btn" data-tab="sinf">👥 8-B sinf</button>
+      <button class="tab-btn" data-tab="uyga">📚 Uyga vazifa</button>
+    </nav>
+
+    <main class="bento" id="bento"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const pill = document.getElementById('dockPill');
+    const bento = document.getElementById('bento');
+    const gaugeProgress = document.getElementById('gaugeProgress');
+    const gaugeVal = document.getElementById('gaugeVal');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+    const toastContainer = document.getElementById('toastContainer');
+    const CIRC = 2 * Math.PI * 50;
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('hudClock').textContent = `${hh}:${mm}:${ss}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const STUDENTS = [
+      { name: "Abdulaziz Karimov",  addr: "Farg‘ona sh., Marg‘ilon ko‘chasi 14", score: 100, hulq: "Zo'r",     baho: "Zo'r" },
+      { name: "Jasur Toshmatov",    addr: "Farg‘ona sh., Mustaqillik 8",        score: 98,  hulq: "Zo'r",     baho: "Zo'r" },
+      { name: "Malika Usmonova",    addr: "Farg‘ona sh., Al-Farg‘oniy 45",      score: 96,  hulq: "Zo'r",     baho: "Zo'r" },
+      { name: "Dilnoza Rahimova",   addr: "Farg‘ona sh., Navoiy ko‘chasi 22",   score: 94,  hulq: "Zo'r",     baho: "Zo'r" },
+      { name: "Nilufar Sodiqova",   addr: "Farg‘ona sh., Boburshoh 19",         score: 92,  hulq: "Zo'r",     baho: "Zo'r" },
+      { name: "Sardor Karimov",     addr: "Farg‘ona sh., Sayilgoh 11",          score: 90,  hulq: "Zo'r",     baho: "Zo'r" },
+      { name: "Otabek Mirzayev",    addr: "Farg‘ona sh., Istiqlol 27",          score: 88,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Zilola Yusupova",    addr: "Farg‘ona sh., Temur ko‘chasi 3",     score: 86,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Bekzod Ergashev",    addr: "Farg‘ona sh., Mustaqillik 21",       score: 84,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Kamola Abdullayeva", addr: "Farg‘ona sh., Navoiy 40",            score: 82,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Rustam Qodirov",     addr: "Farg‘ona sh., Sayilgoh 5",           score: 80,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Madina Ismoilova",   addr: "Farg‘ona sh., Marg‘ilon 33",         score: 78,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Doniyor Saidov",     addr: "Farg‘ona sh., Boburshoh 7",          score: 77,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Shahzoda Tursunova", addr: "Farg‘ona sh., Al-Farg‘oniy 12",      score: 76,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Ulug‘bek Nazarov",   addr: "Farg‘ona sh., Istiqlol 18",          score: 75,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Feruza Xolmatova",   addr: "Farg‘ona sh., Temur 9",              score: 74,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Islom Rahmonov",     addr: "Farg‘ona sh., Mustaqillik 6",        score: 73,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Nodira Ergasheva",   addr: "Farg‘ona sh., Navoiy 28",            score: 72,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Sherzod Umarov",     addr: "Farg‘ona sh., Sayilgoh 16",          score: 71,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Mohira Sobirova",    addr: "Farg‘ona sh., Marg‘ilon 21",         score: 70,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Akmal Toshpulatov",  addr: "Farg‘ona sh., Boburshoh 24",         score: 70,  hulq: "Yaxshi",   baho: "Yaxshi" },
+      { name: "Gulnora Saidova",    addr: "Farg‘ona sh., Al-Farg‘oniy 30",      score: 68,  hulq: "O‘rtacha", baho: "O‘rtacha" },
+      { name: "Anvar Mirzayev",     addr: "Farg‘ona sh., Istiqlol 11",          score: 66,  hulq: "O‘rtacha", baho: "O‘rtacha" },
+      { name: "Dildora Qosimova",   addr: "Farg‘ona sh., Temur 15",             score: 64,  hulq: "O‘rtacha", baho: "O‘rtacha" },
+      { name: "Sanjar Alimov",      addr: "Farg‘ona sh., Mustaqillik 19",       score: 62,  hulq: "O‘rtacha", baho: "O‘rtacha" },
+      { name: "Laylo Rasulova",     addr: "Farg‘ona sh., Navoiy 35",            score: 61,  hulq: "O‘rtacha", baho: "O‘rtacha" },
+      { name: "Jahongir Ergashev",  addr: "Farg‘ona sh., Sayilgoh 9",           score: 60,  hulq: "O‘rtacha", baho: "O‘rtacha" },
+      { name: "Azizbek Qodirov",    addr: "Farg‘ona sh., Sayilgoh 11",          score: 58,  hulq: "O‘rtacha", baho: "Past" },
+      { name: "Sevara Nazarova",    addr: "Farg‘ona sh., Marg‘ilon 17",         score: 56,  hulq: "O‘rtacha", baho: "Past" },
+      { name: "Temur Aliyev",       addr: "Farg‘ona sh., Boburshoh 22",         score: 54,  hulq: "O‘rtacha", baho: "Past" }
+    ];
+
+    function hulqClass(h) {
+      if (h === "Zo'r" || h === "Zo‘r") return "green";
+      if (h === "Yaxshi") return "blue";
+      return "amber";
+    }
+    function scoreClass(s) {
+      if (s >= 90) return "green";
+      if (s >= 70) return "cyan";
+      if (s >= 60) return "amber";
+      return "red";
+    }
+    function initialsOf(name) {
+      return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    function renderRosterItem(s, idx) {
+      const rank = idx + 1;
+      const rankCls = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
+      const rankLabel = rank === 1 ? '👑' : rank;
+      return `
+        <div class="roster-item ${rankCls}" data-student-idx="${idx}">
+          <div class="roster-rank">${rankLabel}</div>
+          <div class="roster-avatar">${initialsOf(s.name)}</div>
+          <div class="roster-meta">
+            <div class="roster-name">${rank}. ${s.name}</div>
+            <div class="roster-addr">📍 ${s.addr}</div>
+          </div>
+          <span class="roster-pill ${hulqClass(s.hulq)}">Hulqi: ${s.hulq}</span>
+          <span class="roster-score ${scoreClass(s.score)}">${s.score} / 100</span>
+        </div>
+      `;
+    }
+
+    function renderRoster(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const entries = STUDENTS.map((s, i) => ({ s, i }));
+      const filtered = entries.filter(({ s }) =>
+        s.name.toLowerCase().includes(q) ||
+        s.addr.toLowerCase().includes(q) ||
+        String(s.score).includes(q) ||
+        s.hulq.toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        return `<div class="empty-state">🔍 “${filter}” bo‘yicha hech narsa topilmadi</div>`;
+      }
+      return filtered.map(({ s, i }) => renderRosterItem(s, i)).join('');
+    }
+
+    function openStudentModal(idx) {
+      const s = STUDENTS[idx];
+      if (!s) return;
+      const initials = initialsOf(s.name);
+      const math = Math.max(0, s.score - 2 - (idx % 4));
+      const lang = Math.max(0, s.score - 1 - (idx % 3));
+      const eng  = Math.max(0, s.score - 3 + (idx % 2));
+      const sci  = Math.max(0, s.score - 1);
+      const attendance = 92 + (idx % 7);
+      const phone = `+998 9${idx % 10} ${100 + idx} ${10 + (idx % 90)} ${10 + ((idx + 7) % 90)}`;
+      const trend = [s.score - 8, s.score - 6, s.score - 4, s.score - 2, s.score].map(v => Math.max(0, v));
+      const tMin = Math.min(...trend), tMax = Math.max(...trend);
+      const pts = trend.map((v, i) => {
+        const x = 20 + i * 60;
+        const y = 90 - ((v - tMin) / Math.max(1, tMax - tMin)) * 60;
+        return { x, y, v };
+      });
+      const polyline = pts.map(p => `${p.x},${p.y}`).join(' ');
+      const sc = scoreClass(s.score);
+
+      modalContent.innerHTML = `
+        <div class="modal-top">
+          <h3>O‘quvchi profili</h3>
+          <button class="modal-close" id="modalClose">✕</button>
+        </div>
+        <div class="profile-head">
+          <div class="profile-avatar">${initials}</div>
+          <div>
+            <div class="profile-name">${idx + 1}. ${s.name}</div>
+            <div class="profile-sub">8-B sinf • 16-Maktab • Farg‘ona shahar</div>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-stat">
+            <div class="profile-stat-label">Ball</div>
+            <div class="profile-stat-val ${sc}">${s.score}/100</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-label">Hulqi</div>
+            <div class="profile-stat-val ${hulqClass(s.hulq)}">${s.hulq}</div>
+          </div>
+          <div class="profile-stat">
+            <div class="profile-stat-label">Bahosi</div>
+            <div class="profile-stat-val ${sc}">${s.baho}</div>
+          </div>
+        </div>
+
+        <div class="profile-info-row"><span class="lbl">📍 Manzil</span><span>${s.addr}</span></div>
+        <div class="profile-info-row"><span class="lbl">📞 Telefon</span><span>${phone}</span></div>
+        <div class="profile-info-row"><span class="lbl">📊 Davomat</span><span>${attendance}%</span></div>
+
+        <div style="margin-top:14px;">
+          <div style="font-size:11px; color:var(--text-mute); text-transform:uppercase; letter-spacing:.06em; font-weight:700; margin-bottom:8px;">Fanlar bo‘yicha</div>
+          <div class="profile-subject-list">
+            <div class="profile-subject"><span>📐 Matematika</span><span class="val">${math} / 100</span></div>
+            <div class="profile-subject"><span>📖 Ona tili</span><span class="val">${lang} / 100</span></div>
+            <div class="profile-subject"><span>🌍 Ingliz tili</span><span class="val">${eng} / 100</span></div>
+            <div class="profile-subject"><span>🔬 Tabiiy fanlar</span><span class="val">${sci} / 100</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div style="font-size:11px; color:var(--text-mute); text-transform:uppercase; letter-spacing:.06em; font-weight:700; margin-bottom:8px;">5 haftalik trend</div>
+          <svg viewBox="0 0 320 100" preserveAspectRatio="none" style="width:100%; height:100px;">
+            <defs>
+              <linearGradient id="modalLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#D97757"/>
+                <stop offset="100%" stop-color="#E8A87C"/>
+              </linearGradient>
+            </defs>
+            <polyline points="${polyline}" fill="none" stroke="url(#modalLineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#D97757" stroke="#FFFFFF" stroke-width="2"/>`).join('')}
+          </svg>
+        </div>
+      `;
+      modalBackdrop.classList.add('open');
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+    }
+
+    function closeModal() { modalBackdrop.classList.remove('open'); }
+    modalBackdrop.addEventListener('click', e => { if (e.target === modalBackdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    const DATA = {
+      maktab: {
+        gauge: 70,
+        cards: [
+          { span: 3, title: "A’lochilar", tag: "8-B • 70%", value: "70%", desc: "21 nafar / 30 o‘quvchi", bar: 70, barCls: "green" },
+          { span: 3, title: "O‘rtacha xulq", tag: "88%", value: "88%", desc: "8-B sinf intizomi", bar: 88, barCls: "" },
+          { span: 3, title: "Avto-kirish", tag: "SYNC", value: "5", suffix: "min", desc: "Har 5 daqiqada yangilanish", bar: 100, barCls: "" },
+          { span: 3, title: "Loginlar", tag: "28/30", value: "93.3%", desc: "8-B o‘quvchilari faol", bar: 93, barCls: "green" },
+          {
+            span: 5, title: "8-B sinf holati", tag: "LIVE", rows: [
+              { label: "Eng yuqori ball", badge: "Abdulaziz Karimov • 100 ball", color: "green" },
+              { label: "Eng past ball", badge: "Temur Aliyev • 54 ball", color: "red" },
+              { label: "A’lochi o‘quvchilar", badge: "21 ta (70%)", color: "blue" },
+              { label: "Davomat", badge: "94% • 28 / 30 faol", color: "amber" }
+            ]
+          },
+          { span: 7, title: "Eng yaxshi 5 o‘quvchi", tag: "TOP-5 PREVIEW", topStudentsCard: true },
+          {
+            span: 12, title: "Jonli telemetriya", tag: "REAL-TIME", telemetry: [
+              { text: "8-B sinf: Abdulaziz Karimov 100/100 — Hulqi: Zo‘r, Bahosi: Zo‘r", color: "#2E8B6F", time: "1 daq oldin" },
+              { text: "8-B sinf: 21 nafar o‘quvchi a’lochi darajaga chiqdi (70%)", color: "#D97757", time: "12 daq oldin" },
+              { text: "8-B sinf: Temur Aliyev 54 ball — ogohlantirish", color: "#C43D3D", time: "28 daq oldin" }
+            ]
+          }
+        ]
+      },
+      sinf: {
+        gauge: 70,
+        cards: [
+          { span: 3, title: "O‘quvchilar", tag: "8-B", value: "30", desc: "Jami ro‘yxatda", bar: 100, barCls: "green" },
+          { span: 3, title: "A’lochilar", tag: "70%", value: "21", desc: "30 o‘quvchidan", bar: 70, barCls: "green" },
+          { span: 3, title: "Davomat", tag: "94%", value: "94%", desc: "8-B o‘rtacha", bar: 94, barCls: "" },
+          { span: 3, title: "O‘rtacha xulq", tag: "88%", value: "88%", desc: "Intizom darajasi", bar: 88, barCls: "" },
+          { span: 12, title: "8-B sinf to‘liq ro‘yxati (30 o‘quvchi)", tag: "REYTING 1 → 30", rosterCard: true },
+          {
+            span: 6, title: "Xulq taqsimoti", tag: "HULQ", bars: [
+              { name: "Zo‘r (6 o‘quvchi)", val: "20%", width: 20, cls: "green" },
+              { name: "Yaxshi (15 o‘quvchi)", val: "50%", width: 50, cls: "" },
+              { name: "O‘rtacha (9 o‘quvchi)", val: "30%", width: 30, cls: "amber" }
+            ]
+          },
+          {
+            span: 6, title: "Fanlar bo‘yicha (8-B)", tag: "SUBJECTS", bars: [
+              { name: "Matematika", val: "74 ball", width: 74, cls: "green" },
+              { name: "Ona tili", val: "71 ball", width: 71, cls: "" },
+              { name: "Ingliz tili", val: "68 ball", width: 68, cls: "" },
+              { name: "Tabiiy fanlar", val: "66 ball", width: 66, cls: "red" }
+            ]
+          }
+        ]
+      },
+      uyga: {
+        gauge: 92,
+        cards: [
+          { span: 3, title: "Bajarilish", tag: "8-B • 92%", value: "92%", desc: "Uyga vazifa topshirilishi", bar: 92, barCls: "green" },
+          { span: 3, title: "A’lochilar", tag: "70%", value: "21", desc: "30 o‘quvchidan", bar: 70, barCls: "green" },
+          { span: 3, title: "Kutilayotgan", tag: "4 TA", value: "4", desc: "Topshirilmagan vazifa", bar: 20, barCls: "red" },
+          { span: 3, title: "Muddat", tag: "3 KUN", value: "3", suffix: "kun", desc: "Joriy hafta", bar: 60, barCls: "amber" },
+          {
+            span: 7, title: "8-B uyga vazifa holati", tag: "TASK", rows: [
+              { label: "Eng ko‘p topshirgan", badge: "Abdulaziz Karimov • 100%", color: "green" },
+              { label: "Eng kam topshirgan", badge: "Temur Aliyev • 60%", color: "red" },
+              { label: "A’lochi baholar", badge: "21 ta (70%)", color: "blue" },
+              { label: "Avto-sync", badge: "Faol • 5 daqiqa", color: "amber" }
+            ]
+          },
+          {
+            span: 5, title: "Fanlar bo‘yicha (8-B)", tag: "SUBJECTS", bars: [
+              { name: "Matematika", val: "94%", width: 94, cls: "green" },
+              { name: "Ona tili", val: "91%", width: 91, cls: "" },
+              { name: "Ingliz tili", val: "88%", width: 88, cls: "" },
+              { name: "Tabiiy fanlar", val: "85%", width: 85, cls: "" }
+            ]
+          }
+        ]
+      }
+    };
+
+    function updatePill(activeBtn) {
+      const rect = activeBtn.getBoundingClientRect();
+      const parent = activeBtn.parentElement.getBoundingClientRect();
+      pill.style.left = `${rect.left - parent.left}px`;
+      pill.style.width = `${rect.width}px`;
+    }
+
+    function setGauge(val) {
+      const offset = CIRC - (CIRC * val) / 100;
+      gaugeProgress.style.strokeDashoffset = offset;
+      let start = parseInt(gaugeVal.textContent) || 0;
+      const diff = val - start;
+      const t0 = performance.now();
+      const dur = 600;
+      function step(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        gaugeVal.textContent = Math.round(start + diff * eased);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function showToast(msg, type = 'info') {
+      const t = document.createElement('div');
+      t.className = `toast ${type}`;
+      t.innerHTML = `<span class="toast-dot"></span><span>${msg}</span>`;
+      toastContainer.appendChild(t);
+      setTimeout(() => { t.classList.add('out'); }, 3400);
+      setTimeout(() => { t.remove(); }, 3800);
+    }
+
+    function countUp(el, target) {
+      const isPercent = target.includes('%');
+      const raw = parseFloat(target);
+      if (isNaN(raw)) { el.textContent = target; return; }
+      const dur = 700;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(raw * eased);
+        el.textContent = isPercent ? `${val}%` : `${val}`;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function bindRosterInteractions() {
+      const search = document.getElementById('studentSearch');
+      const list = document.getElementById('rosterList');
+      if (search && list) {
+        search.addEventListener('input', e => {
+          list.innerHTML = renderRoster(e.target.value);
+          bindRosterClicks();
+        });
+      }
+      bindRosterClicks();
+    }
+    function bindRosterClicks() {
+      document.querySelectorAll('.roster-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const idx = parseInt(el.dataset.studentIdx);
+          openStudentModal(idx);
+        });
+      });
+    }
+
+    function renderCard(c, idx) {
+      let inner = `
+        <div class="card-head">
+          <span class="card-title">${c.title}</span>
+          ${c.tag ? `<span class="card-tag">${c.tag}</span>` : ''}
+        </div>
+      `;
+      if (c.value !== undefined) {
+        const valueId = `kpi-${idx}`;
+        inner += `
+          <div class="kpi-big"><span id="${valueId}">${c.value}</span>${c.suffix ? `<small>${c.suffix}</small>` : ''}</div>
+          <div class="kpi-desc">${c.desc || ''}</div>
+        `;
+        if (c.bar !== undefined) {
+          inner += `<div class="bar-track"><div class="bar-fill ${c.barCls || ''}" style="width:${c.bar}%"></div></div>`;
+        }
+      }
+      if (c.rows) {
+        inner += `<div class="row-list">${c.rows.map(r => `
+          <div class="row-item">
+            <span class="row-label">${r.label}</span>
+            <span class="pill ${r.color}"><span class="live-dot" style="width:5px;height:5px;"></span>${r.badge}</span>
+          </div>
+        `).join('')}</div>`;
+      }
+      if (c.bars) {
+        inner += `<div class="class-bars">${c.bars.map(b => `
+          <div>
+            <div class="class-bar-top">
+              <span>${b.name}</span>
+              <span class="val">${b.val}</span>
+            </div>
+            <div class="bar-track" style="margin-top:0">
+              <div class="bar-fill ${b.cls || ''}" style="width:${b.width}%"></div>
+            </div>
+          </div>
+        `).join('')}</div>`;
+      }
+      if (c.topStudentsCard) {
+        inner += `<div class="roster-list">${STUDENTS.slice(0, 5).map((s, i) => renderRosterItem(s, i)).join('')}</div>
+          <div style="margin-top:10px; text-align:center; font-size:11px; color:var(--text-mute); font-family:var(--font-mono);">To‘liq ro‘yxat (30 o‘quvchi) → «8-B sinf» tabida</div>`;
+      }
+      if (c.rosterCard) {
+        inner += `
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="studentSearch" placeholder="Ism, manzil, hulq yoki ball bo‘yicha qidirish..." />
+          </div>
+          <div class="roster-list" id="rosterList">${renderRoster('')}</div>
+        `;
+      }
+      if (c.telemetry) {
+        inner += `<div class="telemetry">${c.telemetry.map(t => `
+          <div class="tele-item">
+            <span class="tele-dot" style="background:${t.color}; box-shadow:0 0 6px ${t.color};"></span>
+            <span>${t.text}</span>
+            <span class="tele-time">${t.time}</span>
+          </div>
+        `).join('')}</div>`;
+      }
+      return `<section class="card span-${c.span} enter" style="animation-delay:${idx * 50}ms">${inner}</section>`;
+    }
+
+    function renderTab(key) {
+      const d = DATA[key];
+      if (!d) return;
+      setGauge(d.gauge);
+      bento.innerHTML = d.cards.map(renderCard).join('');
+
+      d.cards.forEach((c, idx) => {
+        if (c.value !== undefined) {
+          const el = document.getElementById(`kpi-${idx}`);
+          if (el && (/^\d/.test(c.value) || c.value.includes('%'))) countUp(el, c.value);
+        }
+      });
+
+      bindRosterInteractions();
+
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+      });
+    }
+
+    const first = document.querySelector('.tab-btn.active');
+    updatePill(first);
+    renderTab(first.dataset.tab);
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const cur = document.querySelector('.tab-btn.active');
+        if (tab === cur) return;
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        updatePill(tab);
+        bento.classList.add('switching');
+        setTimeout(() => {
+          renderTab(tab.dataset.tab);
+          bento.classList.remove('switching');
+        }, 180);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      const active = document.querySelector('.tab-btn.active');
+      if (active) updatePill(active);
+    });
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('keydown', e => {
+        let next;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else return;
+        e.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
+      });
+    });
+
+    setTimeout(() => showToast("👑 #1 Abdulaziz Karimov — Hulqi: Zo‘r, Bahosi: Zo‘r (100/100)", 'success'), 1200);
+    setTimeout(() => showToast("8-B sinf: 21 nafar a’lochi (70%)", 'info'), 4200);
+    setTimeout(() => showToast("8-B sinf: Temur Aliyev 54 ball — ogohlantirish", 'warn'), 7600);
+  </script>
+</body>
+</html>

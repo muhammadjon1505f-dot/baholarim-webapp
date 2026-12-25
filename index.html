@@ -1016,6 +1016,21 @@
 
         DATA.maktab.cards[3].value = `${okItems.length}/${all.length}`;
         DATA.maktab.cards[3].desc = `Real sync: ${okItems.length} faol / ${all.length} jami`;
+
+        if (data.interval_seconds) {
+          const sec = Number(data.interval_seconds);
+          const label = sec >= 86400 ? `${Math.round(sec / 86400)} kun`
+            : sec >= 3600 ? `${Math.round(sec / 3600)} soat`
+            : sec >= 60 ? `${Math.round(sec / 60)} min`
+            : `${sec} sek`;
+          DATA.maktab.cards[2].value = label;
+          DATA.maktab.cards[2].suffix = '';
+          DATA.maktab.cards[2].desc = data.updated_at ? `Oxirgi: ${data.updated_at.slice(11, 19)} UTC` : 'Avto-sync faol';
+          document.querySelectorAll('.hero-chip').forEach(ch => {
+            if (ch.textContent.includes('avto-sync')) ch.textContent = `⚡ ${label} avto-sync`;
+          });
+        }
+
         const activeTab = document.querySelector('.tab-btn.active');
         if (activeTab) renderTab(activeTab.dataset.tab);
         showToast(`✅ Real ma'lumotlar yuklandi: ${okItems.length}/${all.length} faol`, 'success');

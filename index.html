@@ -711,43 +711,41 @@
 
     const DATA = {
       maktab: {
-        gauge: 70,
+        gauge: 0,
         cards: [
-          { span: 3, title: "A’lochilar", tag: "8-B • 70%", value: "70%", desc: "21 nafar / 30 o‘quvchi", bar: 70, barCls: "green" },
-          { span: 3, title: "O‘rtacha xulq", tag: "88%", value: "88%", desc: "8-B sinf intizomi", bar: 88, barCls: "" },
-          { span: 3, title: "Avto-kirish", tag: "SYNC", value: "5", suffix: "min", desc: "Har 5 daqiqada yangilanish", bar: 100, barCls: "" },
-          { span: 3, title: "Loginlar", tag: "28/30", value: "93.3%", desc: "8-B o‘quvchilari faol", bar: 93, barCls: "green" },
+          { span: 3, title: "Faol loginlar", tag: "REAL", value: "0", desc: "analytics.json yuklanmoqda", bar: 0, barCls: "green" },
+          { span: 3, title: "O‘rtacha ball", tag: "BALL", value: "0%", desc: "Real akkauntlar bo‘yicha", bar: 0, barCls: "" },
+          { span: 3, title: "Avto-kirish", tag: "SYNC", value: "—", suffix: "", desc: "Kutilmoqda", bar: 100, barCls: "" },
+          { span: 3, title: "Loginlar", tag: "SYNC", value: "0/0", desc: "Kutilmoqda", bar: 0, barCls: "green" },
           {
-            span: 5, title: "8-B sinf holati", tag: "LIVE", rows: [
-              { label: "Eng yuqori ball", badge: "Abdulaziz Karimov • 100 ball", color: "green" },
-              { label: "Eng past ball", badge: "Temur Aliyev • 54 ball", color: "red" },
-              { label: "A’lochi o‘quvchilar", badge: "21 ta (70%)", color: "blue" },
-              { label: "Davomat", badge: "94% • 28 / 30 faol", color: "amber" }
+            span: 5, title: "Sinf holati", tag: "LIVE", rows: [
+              { label: "Eng yuqori ball", badge: "—", color: "green" },
+              { label: "Eng past ball", badge: "—", color: "red" },
+              { label: "Faol loginlar", badge: "—", color: "blue" },
+              { label: "Oxirgi sync", badge: "—", color: "amber" }
             ]
           },
           { span: 7, title: "Eng yaxshi 5 o‘quvchi", tag: "TOP-5 PREVIEW", topStudentsCard: true },
           {
             span: 12, title: "Jonli telemetriya", tag: "REAL-TIME", telemetry: [
-              { text: "8-B sinf: Abdulaziz Karimov 100/100 — Hulqi: Zo‘r, Bahosi: Zo‘r", color: "#2E8B6F", time: "1 daq oldin" },
-              { text: "8-B sinf: 21 nafar o‘quvchi a’lochi darajaga chiqdi (70%)", color: "#D97757", time: "12 daq oldin" },
-              { text: "8-B sinf: Temur Aliyev 54 ball — ogohlantirish", color: "#C43D3D", time: "28 daq oldin" }
+              { text: "Real ma'lumotlar yuklanmoqda...", color: "#2E8B6F", time: "hozir" }
             ]
           }
         ]
       },
       sinf: {
-        gauge: 70,
+        gauge: 0,
         cards: [
-          { span: 3, title: "O‘quvchilar", tag: "8-B", value: "30", desc: "Jami ro‘yxatda", bar: 100, barCls: "green" },
-          { span: 3, title: "A’lochilar", tag: "70%", value: "21", desc: "30 o‘quvchidan", bar: 70, barCls: "green" },
-          { span: 3, title: "Davomat", tag: "94%", value: "94%", desc: "8-B o‘rtacha", bar: 94, barCls: "" },
-          { span: 3, title: "O‘rtacha xulq", tag: "88%", value: "88%", desc: "Intizom darajasi", bar: 88, barCls: "" },
-          { span: 12, title: "8-B sinf to‘liq ro‘yxati (30 o‘quvchi)", tag: "REYTING 1 → 30", rosterCard: true },
+          { span: 3, title: "O‘quvchilar", tag: "REAL", value: "0", desc: "Jami ro‘yxatda", bar: 0, barCls: "green" },
+          { span: 3, title: "Faol (ok)", tag: "SYNC", value: "0", desc: "Muvaffaqiyatli kirdi", bar: 0, barCls: "green" },
+          { span: 3, title: "Xato / kirmadi", tag: "FAIL", value: "0", desc: "Tekshirilmoqda", bar: 0, barCls: "red" },
+          { span: 3, title: "O‘rtacha xulq", tag: "BALL", value: "0%", desc: "Real ko‘rsatkich", bar: 0, barCls: "" },
+          { span: 12, title: "Ulangan loginlar ro‘yxati", tag: "REYTING", rosterCard: true },
           {
             span: 6, title: "Xulq taqsimoti", tag: "HULQ", bars: [
-              { name: "Zo‘r (6 o‘quvchi)", val: "20%", width: 20, cls: "green" },
-              { name: "Yaxshi (15 o‘quvchi)", val: "50%", width: 50, cls: "" },
-              { name: "O‘rtacha (9 o‘quvchi)", val: "30%", width: 30, cls: "amber" }
+              { name: "Zo‘r (90+)", val: "—", width: 0, cls: "green" },
+              { name: "Yaxshi (70-89)", val: "—", width: 0, cls: "" },
+              { name: "O‘rtacha (<70)", val: "—", width: 0, cls: "amber" }
             ]
           },
           {
@@ -776,18 +774,18 @@
         ]
       },
       uyga: {
-        gauge: 92,
+        gauge: 0,
         cards: [
-          { span: 3, title: "Bajarilish", tag: "8-B • 92%", value: "92%", desc: "Uyga vazifa topshirilishi", bar: 92, barCls: "green" },
-          { span: 3, title: "A’lochilar", tag: "70%", value: "21", desc: "30 o‘quvchidan", bar: 70, barCls: "green" },
-          { span: 3, title: "Kutilayotgan", tag: "4 TA", value: "4", desc: "Topshirilmagan vazifa", bar: 20, barCls: "red" },
-          { span: 3, title: "Muddat", tag: "3 KUN", value: "3", suffix: "kun", desc: "Joriy hafta", bar: 60, barCls: "amber" },
+          { span: 3, title: "Bajarilish", tag: "REAL", value: "—", desc: "eMaktab ma'lumotlari kutilmoqda", bar: 0, barCls: "green" },
+          { span: 3, title: "Faol loginlar", tag: "SYNC", value: "0", desc: "Jami ulanganlar", bar: 0, barCls: "green" },
+          { span: 3, title: "Kutilayotgan", tag: "TASK", value: "—", desc: "Topshirilmagan vazifa", bar: 0, barCls: "red" },
+          { span: 3, title: "Avto-sync", tag: "SYNC", value: "—", suffix: "", desc: "Kutilmoqda", bar: 100, barCls: "amber" },
           {
-            span: 7, title: "8-B uyga vazifa holati", tag: "TASK", rows: [
-              { label: "Eng ko‘p topshirgan", badge: "Abdulaziz Karimov • 100%", color: "green" },
-              { label: "Eng kam topshirgan", badge: "Temur Aliyev • 60%", color: "red" },
-              { label: "A’lochi baholar", badge: "21 ta (70%)", color: "blue" },
-              { label: "Avto-sync", badge: "Faol • 5 daqiqa", color: "amber" }
+            span: 7, title: "Uyga vazifa holati", tag: "TASK", rows: [
+              { label: "Eng ko‘p topshirgan", badge: "—", color: "green" },
+              { label: "Eng kam topshirgan", badge: "—", color: "red" },
+              { label: "Faol akkauntlar", badge: "—", color: "blue" },
+              { label: "Avto-sync", badge: "—", color: "amber" }
             ]
           },
           {
@@ -1021,31 +1019,71 @@
         if (!all.length) return;
 
         const okItems = all.filter(a => a.status === 'ok');
+        const failItems = all.filter(a => a.status !== 'ok');
+        const avgScore = okItems.length
+          ? Math.round(okItems.reduce((s, a) => s + Number(a.behavior_score || 0), 0) / okItems.length)
+          : 0;
         const classSet = new Set(okItems.map(a => a.class_name).filter(Boolean));
-        if (classSet.size > 0) {
-          const clsText = Array.from(classSet).join(', ');
-          document.title = `${clsText} • eMaktab Pro`;
-          const loc = document.querySelector('.hero-loc');
-          if (loc) loc.textContent = `📍 Ulangan sinflar: ${clsText}`;
-        }
+        const clsText = classSet.size > 0 ? Array.from(classSet).join(', ') : `${okItems.length} ta real akkaunt`;
 
-        // Replace STUDENTS preview with real synced accounts when available
+        document.title = `eMaktab Pro • ${clsText}`;
+        const loc = document.querySelector('.hero-loc');
+        if (loc) loc.textContent = `📍 Ulangan: ${clsText}`;
+
+        const sorted = [...all].sort((a, b) => (b.behavior_score || 0) - (a.behavior_score || 0));
         STUDENTS.length = 0;
-        all
-          .sort((a, b) => (b.behavior_score || 0) - (a.behavior_score || 0))
-          .forEach(a => {
-            const sc = Number(a.behavior_score || 0);
-            STUDENTS.push({
-              name: a.full_name || a.login,
-              addr: a.class_name ? `${a.class_name} sinf` : `Status: ${a.status}`,
-              score: sc,
-              hulq: sc >= 90 ? "Zo'r" : sc >= 70 ? "Yaxshi" : "O‘rtacha",
-              baho: sc >= 90 ? "Zo'r" : sc >= 70 ? "Yaxshi" : sc >= 60 ? "O‘rtacha" : "Past"
-            });
+        sorted.forEach(a => {
+          const sc = Number(a.behavior_score || 0);
+          STUDENTS.push({
+            name: a.full_name || a.login,
+            addr: a.class_name ? `${a.class_name} sinf` : `Status: ${a.status}`,
+            score: sc,
+            hulq: sc >= 90 ? "Zo'r" : sc >= 70 ? "Yaxshi" : "O‘rtacha",
+            baho: sc >= 90 ? "Zo'r" : sc >= 70 ? "Yaxshi" : sc >= 60 ? "O‘rtacha" : "Past"
           });
+        });
 
+        const topAcc = sorted[0];
+        const lowAcc = sorted[sorted.length - 1];
+        const updatedTime = data.updated_at ? `${data.updated_at.slice(11, 19)} UTC` : '—';
+
+        DATA.maktab.gauge = avgScore;
+        DATA.maktab.cards[0].value = `${okItems.length}`;
+        DATA.maktab.cards[0].desc = `${all.length} ta jami logindan faol`;
+        DATA.maktab.cards[0].bar = all.length ? Math.round((okItems.length / all.length) * 100) : 0;
+        DATA.maktab.cards[1].value = `${avgScore}%`;
+        DATA.maktab.cards[1].bar = avgScore;
         DATA.maktab.cards[3].value = `${okItems.length}/${all.length}`;
-        DATA.maktab.cards[3].desc = `Real sync: ${okItems.length} faol / ${all.length} jami`;
+        DATA.maktab.cards[3].desc = `Real sync: ${okItems.length} faol / ${failItems.length} xato`;
+        DATA.maktab.cards[3].bar = all.length ? Math.round((okItems.length / all.length) * 100) : 0;
+        DATA.maktab.cards[4].rows = [
+          { label: "Eng yuqori ball", badge: topAcc ? `${topAcc.full_name || topAcc.login} • ${topAcc.behavior_score || 0} ball` : "—", color: "green" },
+          { label: "Eng past ball", badge: lowAcc ? `${lowAcc.full_name || lowAcc.login} • ${lowAcc.behavior_score || 0} ball` : "—", color: "red" },
+          { label: "Faol loginlar", badge: `${okItems.length} / ${all.length}`, color: "blue" },
+          { label: "Oxirgi sync", badge: updatedTime, color: "amber" }
+        ];
+        DATA.maktab.cards[6].telemetry = [
+          { text: `Real sync yakunlandi: ${okItems.length} ta faol, ${failItems.length} ta xato`, color: "#2E8B6F", time: updatedTime },
+          { text: `Jami ulangan loginlar: ${all.length} ta`, color: "#D97757", time: "real" }
+        ];
+
+        DATA.sinf.gauge = avgScore;
+        DATA.sinf.cards[0].value = `${all.length}`;
+        DATA.sinf.cards[1].value = `${okItems.length}`;
+        DATA.sinf.cards[2].value = `${failItems.length}`;
+        DATA.sinf.cards[3].value = `${avgScore}%`;
+        DATA.sinf.cards[3].bar = avgScore;
+        DATA.sinf.cards[4].title = `Ulangan loginlar ro‘yxati (${all.length} ta)`;
+
+        DATA.uyga.gauge = avgScore;
+        DATA.uyga.cards[1].value = `${okItems.length}`;
+        DATA.uyga.cards[3].desc = `Oxirgi: ${updatedTime}`;
+        DATA.uyga.cards[4].rows = [
+          { label: "Eng yuqori", badge: topAcc ? `${topAcc.full_name || topAcc.login} • ${topAcc.behavior_score || 0}` : "—", color: "green" },
+          { label: "Eng past", badge: lowAcc ? `${lowAcc.full_name || lowAcc.login} • ${lowAcc.behavior_score || 0}` : "—", color: "red" },
+          { label: "Faol akkauntlar", badge: `${okItems.length} / ${all.length}`, color: "blue" },
+          { label: "Oxirgi sync", badge: updatedTime, color: "amber" }
+        ];
 
         if (data.interval_seconds) {
           const sec = Number(data.interval_seconds);
@@ -1055,7 +1093,8 @@
             : `${sec} sek`;
           DATA.maktab.cards[2].value = label;
           DATA.maktab.cards[2].suffix = '';
-          DATA.maktab.cards[2].desc = data.updated_at ? `Oxirgi: ${data.updated_at.slice(11, 19)} UTC` : 'Avto-sync faol';
+          DATA.maktab.cards[2].desc = `Oxirgi: ${updatedTime}`;
+          DATA.uyga.cards[3].value = label;
           document.querySelectorAll('.hero-chip').forEach(ch => {
             if (ch.textContent.includes('avto-sync')) ch.textContent = `⚡ ${label} avto-sync`;
           });
